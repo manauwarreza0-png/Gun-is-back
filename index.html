@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANNU GUN STORE — Collector Armory &amp; UPI Checkout</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js for High-Precision Scannable UPI Matrix Rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#f6f2ea',
+            sand: '#ece5d8',
+            navy: '#0f1d33',
+            copper: '#b45309',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Warm Ivory / Stone-Sand Gallery + Deep Slate-Navy & Brushed Copper-Gold Theme */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f6f2ea;
+      color: #0f1d33;
+      overflow-x: hidden;
+    }
+
+    .ivory-gallery-bg {
+      background-color: #f6f2ea;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(180, 83, 9, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(15, 29, 51, 0.10), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(217, 119, 6, 0.09), transparent 46%),
+        linear-gradient(to right, rgba(15, 29, 51, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 29, 51, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+    }
+
+    .copper-gold-text {
+      background: linear-gradient(95deg, #92400e 0%, #c2410c 48%, #0f1d33 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gallery-card {
+      background: linear-gradient(170deg, #ffffff 0%, #fbf8f2 100%);
+      border: 1px solid rgba(15, 29, 51, 0.14);
+      box-shadow: 0 14px 32px -16px rgba(15, 29, 51, 0.18);
+    }
+
+    .armory-item-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f9f5ed 100%);
+      border: 1px solid rgba(15, 29, 51, 0.14);
+      box-shadow: 0 12px 28px -16px rgba(15, 29, 51, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .armory-item-card:hover {
+      transform: translateY(-4px);
+      border-color: #b45309;
+      box-shadow: 0 20px 36px -14px rgba(180, 83, 9, 0.22);
+    }
+
+    /* Deep Slate-Navy Studio Display Frame for Realistic Multi-Part Firearms */
+    .studio-display-frame {
+      background:
+        radial-gradient(circle at 50% 58%, rgba(245, 158, 11, 0.16), transparent 68%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 20px
+        ),
+        linear-gradient(180deg, #13233d 0%, #0b1424 100%);
+    }
+
+    .payment-highlighted {
+      border-color: #059669 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 18px 36px -14px rgba(5, 150, 105, 0.25);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Ensure QR canvas/img inside QR containers scale cleanly */
+    .qr-matrix-box img,
+    .qr-matrix-box canvas {
+      width: 100% !important;
+      height: auto !important;
+      display: block;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body class="ivory-gallery-bg min-h-screen flex flex-col text-slate-900">
+  <!-- Sticky Top Header with Circular Emblem Branding, Search, Filters, Sort & Order Bag -->
+  <header class="sticky top-0 z-40 bg-[#f6f2ea]/95 backdrop-blur-md border-b border-[#0f1d33]/15 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand Logo + Circular Emblem -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#0f1d33] via-[#1e3557] to-[#b45309] p-0.5 shadow-md">
+            <div class="w-full h-full rounded-full bg-[#0f1d33] flex items-center justify-center border border-amber-300/40">
+              <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-xl font-black tracking-tight text-[#0f1d33]">MANNU GUN STORE</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-600/15 text-amber-900 border border-amber-700/25">
+                Armory
+              </span>
+            </div>
+            <p class="text-[11px] font-semibold text-slate-600">Replicas • Airsoft • Gel-Blasters</p>
+          </div>
+        </a>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden lg:flex flex-1 max-w-md relative">
+          <input
+            id="header-search-input"
+            type="text"
+            placeholder="Search M4A1, Desert Eagle, Glock, AK-47..."
+            oninput="syncSearchInput(this.value)"
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-[#0f1d33]/20 text-sm font-medium text-[#0f1d33] placeholder-slate-400 focus:outline-none focus:border-amber-700 shadow-inner"
+          />
+          <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <button
+            id="header-clear-search-btn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0f1d33] text-xs font-bold"
+            aria-label="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Right Quick Actions: Payment Jump + Order Bag Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="activatePaymentStep({ scrollToSection: true })"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-50 border border-[#0f1d33]/20 text-[#0f1d33] font-extrabold text-xs sm:text-sm transition shadow-sm"
+          >
+            <span>UPI Payment</span>
+          </button>
+
+          <button
+            id="open-bag-btn"
+            type="button"
+            onclick="openDrawer()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#0f1d33] to-[#1e3557] hover:from-[#162947] hover:to-[#27446f] text-amber-200 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95"
+          >
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Order Bag</span>
+            <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-amber-400 text-[#0f1d33] text-xs font-black">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Header Row: Category Filters (All, Rifles, Pistols, Snipers, Shotguns, SMGs) + Sort Selector + Mobile Search -->
+      <div class="mt-3 pt-2.5 border-t border-[#0f1d33]/10 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar" role="tablist" aria-label="Firearm Categories">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Mobile / Tablet Search -->
+          <div class="flex-1 lg:hidden relative">
+            <input
+              id="mobile-search-input"
+              type="text"
+              placeholder="Search firearm..."
+              oninput="syncSearchInput(this.value)"
+              class="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white border border-[#0f1d33]/20 text-xs font-semibold text-[#0f1d33] placeholder-slate-400 focus:outline-none focus:border-amber-700"
+            />
+            <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <button
+              id="mobile-clear-search-btn"
+              type="button"
+              onclick="clearSearch()"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0f1d33] text-[11px] font-bold"
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+          </div>
+
+          <label for="sort-select" class="text-xs font-bold text-slate-600 shrink-0">Sort:</label>
+          <select
+            id="sort-select"
+            onchange="handleFilterChange()"
+            class="px-3 py-1.5 rounded-xl bg-white border border-[#0f1d33]/20 text-xs font-bold text-[#0f1d33] focus:outline-none focus:border-amber-700"
+          >
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Showcase Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-6">
+      <div class="gallery-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-600/12 border border-amber-700/25 text-xs font-extrabold text-amber-900">
+            <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+            <span>COLLECTOR REPLICAS • AIRSOFT • GEL-BLASTERS</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#0f1d33] leading-[1.08]">
+            Precision Armory at <span class="copper-gold-text">Mannu Gun Store</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-700 max-w-2xl leading-relaxed">
+            Explore eight detailed collectible replica, airsoft, and gel-blaster models rendered with multi-part studio craftsmanship. Add pieces to your Order Bag and unlock instant UPI QR scanning or direct UPI app payment.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#armory-catalog"
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#0f1d33] to-[#1e3557] hover:from-[#162947] hover:to-[#27446f] text-amber-200 font-extrabold text-xs sm:text-sm shadow-md transition"
+            >
+              Browse All 8 Firearms
+            </a>
+            <button
+              type="button"
+              onclick="activatePaymentStep({ scrollToSection: true })"
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-extrabold text-xs sm:text-sm shadow-md transition"
+            >
+              Proceed to Payment
+            </button>
+            <button
+              type="button"
+              onclick="openDrawer()"
+              class="px-4 py-3 rounded-xl bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-bold text-xs sm:text-sm transition"
+            >
+              Open Bag (<span id="hero-bag-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Studio Firearm Preview -->
+        <div class="lg:col-span-5">
+          <div class="studio-display-frame rounded-2xl p-4 sm:p-5 border border-[#0f1d33]/25 shadow-xl">
+            <div class="flex items-center justify-between text-[11px] font-bold text-amber-300 uppercase tracking-wider mb-2">
+              <span>Vault Flagship Render</span>
+              <span class="px-2 py-0.5 rounded bg-amber-400/15 text-amber-200 border border-amber-300/30">M4A1 CARBINE</span>
+            </div>
+            <div id="hero-featured-render" class="w-full">
+              <!-- Populated on load -->
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-200">
+              <span class="font-bold text-white">M4A1 Tactical Carbine</span>
+              <span class="font-extrabold text-amber-300">₹14,999</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Firearm Cards Catalog Section -->
+    <section id="armory-catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-800">Armory Lineup</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f1d33]">
+            Collector <span class="copper-gold-text">Firearms Collection</span>
+          </h2>
+        </div>
+        <p id="results-counter" class="text-xs sm:text-sm font-bold text-slate-600">
+          Showing 8 firearms in All
+        </p>
+      </div>
+
+      <!-- 8 Cards Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden gallery-card rounded-3xl p-10 text-center my-6">
+        <p class="text-lg font-extrabold text-[#0f1d33]">No firearms match your current filter</p>
+        <p class="text-sm text-slate-600 mt-1">Try switching categories or clearing your search text.</p>
+        <button
+          type="button"
+          onclick="resetFilters()"
+          class="mt-4 px-5 py-2.5 rounded-xl bg-[#0f1d33] hover:bg-[#1e3557] text-amber-200 text-xs sm:text-sm font-extrabold transition"
+        >
+          Reset Filters (Show All 8)
+        </button>
+      </div>
+    </section>
+
+    <!-- Prominent Payment & Embedded Navi UPI QR Scanner Section -->
+    <section id="payment-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div id="section-payment-card" class="gallery-card rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#0f1d33]/12">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-600/12 border border-amber-700/25 text-xs font-extrabold text-amber-900">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+              <span>UPI QR SCANNER &amp; DIRECT UPI PAYMENT</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#0f1d33]">
+              Scan <span class="copper-gold-text">MANAUWAR REZA</span> UPI QR or Pay Direct
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Scan the embedded Navi UPI QR code (<strong class="text-[#0f1d33]">manauwa098765@nyes</strong>) or click <strong class="text-[#0f1d33]">Proceed to Payment</strong> to activate and highlight direct UPI app buttons for PhonePe, GPay, Paytm, Navi, and All UPI Apps.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onclick="openDrawer()"
+              class="px-4 py-3 rounded-xl bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-extrabold text-xs sm:text-sm transition"
+            >
+              Order Bag (<span id="section-prompt-bag-count">0</span>)
+            </button>
+            <button
+              id="section-proceed-payment-btn"
+              type="button"
+              onclick="activatePaymentStep({ scrollToSection: false })"
+              class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0f1d33] to-[#1e3557] hover:from-[#162947] hover:to-[#27446f] text-amber-200 font-black text-xs sm:text-sm shadow-lg transition active:scale-95"
+            >
+              Proceed to Payment
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Payable Amount + Copy UPI ID + Direct upi://pay App Buttons -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="rounded-2xl bg-[#f6f2ea] border border-[#0f1d33]/15 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="section-amount-input" class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                  Payable Order / Custom Amount (INR)
+                </label>
+                <button
+                  type="button"
+                  onclick="syncAmountWithBag()"
+                  class="text-xs font-extrabold text-[#0f1d33] hover:text-amber-800 underline"
+                >
+                  Sync Bag Total (<span id="section-bag-total-sync">₹0</span>)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <span class="px-3.5 py-2.5 rounded-xl bg-white border border-[#0f1d33]/20 text-base font-black text-[#0f1d33]">
+                  ₹
+                </span>
+                <input
+                  id="section-amount-input"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Enter custom amount or sync bag total"
+                  oninput="handleCustomAmountInput(this.value)"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-[#0f1d33]/20 text-base font-black text-[#0f1d33] placeholder-slate-400 focus:outline-none focus:border-amber-700"
+                />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700 pt-1">
+                <span>Payee: <strong class="text-[#0f1d33] font-extrabold">MANAUWAR REZA</strong></span>
+                <span>UPI ID: <strong id="section-upi-id-text" class="text-amber-900 font-extrabold">manauwa098765@nyes</strong></span>
+              </div>
+            </div>
+
+            <!-- Copy UPI ID, Sync Bag & Zoom QR Controls -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onclick="copyUpiId()"
+                class="px-4 py-2.5 rounded-xl bg-[#0f1d33] hover:bg-[#1e3557] text-amber-200 text-xs sm:text-sm font-extrabold transition shadow-sm"
+              >
+                Copy UPI ID
+              </button>
+              <button
+                type="button"
+                onclick="syncAmountWithBag()"
+                class="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 border border-[#0f1d33]/20 text-[#0f1d33] text-xs sm:text-sm font-extrabold transition"
+              >
+                Use Bag Total
+              </button>
+              <button
+                type="button"
+                onclick="openQrLightbox()"
+                class="px-4 py-2.5 rounded-xl bg-amber-600/15 hover:bg-amber-600/25 border border-amber-700/30 text-amber-950 text-xs sm:text-sm font-extrabold transition"
+              >
+                Zoom QR Code
+              </button>
+            </div>
+
+            <!-- Direct upi://pay App Buttons: All UPI Apps, PhonePe, GPay, Paytm, Navi -->
+            <div id="section-upi-apps-box" class="rounded-2xl bg-[#f6f2ea] border border-[#0f1d33]/15 p-4 space-y-2.5 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#0f1d33]">Direct UPI App Launch</span>
+                <span id="section-payment-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-600/15 text-amber-950 border border-amber-700/25">
+                  CLICK PROCEED TO PAYMENT TO HIGHLIGHT
+                </span>
+              </div>
+
+              <a
+                id="section-upi-all-btn"
+                href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+                onclick="handleDirectUpiLaunch(event, 'Any UPI App')"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span id="section-upi-all-label">Direct Pay via UPI App</span>
+              </a>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <a
+                  id="section-upi-phonepe-btn"
+                  href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+                  onclick="handleDirectUpiLaunch(event, 'PhonePe')"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-violet-50 border border-violet-700/30 text-xs font-extrabold text-violet-950 flex items-center justify-center gap-1.5 transition shadow-sm"
+                >
+                  <span class="w-2 h-2 rounded-full bg-violet-700"></span>
+                  <span>PhonePe</span>
+                </a>
+                <a
+                  id="section-upi-gpay-btn"
+                  href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+                  onclick="handleDirectUpiLaunch(event, 'GPay')"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-sky-50 border border-sky-700/30 text-xs font-extrabold text-sky-950 flex items-center justify-center gap-1.5 transition shadow-sm"
+                >
+                  <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                  <span>GPay</span>
+                </a>
+                <a
+                  id="section-upi-paytm-btn"
+                  href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+                  onclick="handleDirectUpiLaunch(event, 'Paytm')"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-cyan-50 border border-cyan-700/30 text-xs font-extrabold text-cyan-950 flex items-center justify-center gap-1.5 transition shadow-sm"
+                >
+                  <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
+                  <span>Paytm</span>
+                </a>
+                <a
+                  id="section-upi-navi-btn"
+                  href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+                  onclick="handleDirectUpiLaunch(event, 'Navi')"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-700/30 text-xs font-extrabold text-emerald-950 flex items-center justify-center gap-1.5 transition shadow-sm"
+                >
+                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>Navi</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: High-Contrast White Quiet-Zone Embedded Navi UPI Scanner Card -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[#0f1d33] text-white rounded-3xl p-6 border border-[#0f1d33] shadow-lg">
+            <div class="w-full flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-3">
+              <span>NAVI UPI QR SCANNER</span>
+              <span class="text-emerald-300">VALID QR</span>
+            </div>
+
+            <div class="w-full max-w-[280px] bg-white p-4 sm:p-5 rounded-2xl shadow-xl border-2 border-white">
+              <button
+                type="button"
+                onclick="openQrLightbox()"
+                class="w-full block text-center group focus:outline-none"
+                aria-label="Zoom Navi UPI QR Code - MANAUWAR REZA"
+              >
+                <!-- Embedded Navi UPI Card Header + App Badges + Scannable Matrix + Payee Footer -->
+                <div id="section-navi-qr-card" class="w-full bg-white text-slate-900 rounded-xl flex flex-col items-center select-none transition-transform duration-200 group-hover:scale-[1.01]">
+                  <!-- Rendered dynamically by renderEmbeddedNaviQrCard() -->
+                </div>
+                <span class="mt-2.5 inline-block text-[11px] font-extrabold text-[#0f1d33] group-hover:text-amber-700 underline">
+                  Tap QR to Open Zoom Lightbox
+                </span>
+              </button>
+            </div>
+
+            <p class="text-xs font-black text-white mt-3">MANAUWAR REZA</p>
+            <p class="text-xs text-amber-300 font-bold mt-0.5">manauwa098765@nyes</p>
+            <p id="section-qr-amount-readout" class="text-xs text-emerald-300 font-extrabold mt-1">Payable Amount: ₹0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Social Links Section -->
+    <section id="socials" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <div class="gallery-card rounded-3xl p-6 sm:p-10">
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-800">Official Channels</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f1d33] mt-1">Connect With Mannu Gun Store</h2>
+          <p class="text-sm text-slate-600 mt-1.5">
+            Follow our official community accounts for drops, showcase videos, and updates.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <!-- Instagram (@manauwar09) -->
+          <a
+            href="https://www.instagram.com/manauwar09/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl bg-[#f6f2ea] hover:bg-white border border-[#0f1d33]/15 hover:border-amber-700 p-5 transition flex items-center gap-4 shadow-sm"
+          >
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-600 via-pink-600 to-purple-700 flex items-center justify-center shrink-0 shadow">
+              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Instagram</p>
+              <p class="text-base font-black text-[#0f1d33] truncate">@manauwar09</p>
+              <p class="text-xs text-slate-600">Collector showcase &amp; posts</p>
+            </div>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            href="https://youtube.com/@r4jytofficial12?si=FZDzkXyapLskXL9W"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl bg-[#f6f2ea] hover:bg-white border border-[#0f1d33]/15 hover:border-rose-700 p-5 transition flex items-center gap-4 shadow-sm"
+          >
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-red-700 to-rose-600 flex items-center justify-center shrink-0 shadow">
+              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800">YouTube</p>
+              <p class="text-base font-black text-[#0f1d33] truncate">@r4jytofficial12</p>
+              <p class="text-xs text-slate-600">Armory reviews &amp; videos</p>
+            </div>
+          </a>
+
+          <!-- TG -->
+          <a
+            href="https://t.me/+EdW-sR4aJdY4YTc1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl bg-[#f6f2ea] hover:bg-white border border-[#0f1d33]/15 hover:border-sky-700 p-5 transition flex items-center gap-4 shadow-sm"
+          >
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-700 to-sky-500 flex items-center justify-center shrink-0 shadow">
+              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Telegram</p>
+              <p class="text-base font-black text-[#0f1d33] truncate">Mannu Gun Store Group</p>
+              <p class="text-xs text-slate-600">Community alerts &amp; drops</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#0f1d33]/15 bg-[#ece5d8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-black tracking-wide text-[#0f1d33]">MANNU GUN STORE</p>
+        <p class="text-xs font-medium text-slate-600">Collector Replicas, Airsoft &amp; Gel-Blasters</p>
+      </div>
+      <div class="text-xs sm:text-sm font-extrabold text-[#0f1d33]">
+        Created by <span class="text-amber-800 font-black">Mannu bhai</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Item Detail Modal -->
+  <div
+    id="item-modal"
+    onclick="if (event.target === this) closeItemModal();"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0f1d33]/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="gallery-card w-full max-w-2xl rounded-3xl p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeItemModal()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-bold flex items-center justify-center transition"
+        aria-label="Close firearm details"
+      >
+        ✕
+      </button>
+      <div id="modal-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Order Bag Drawer -->
+  <div
+    id="order-drawer-backdrop"
+    onclick="closeDrawer()"
+    class="fixed inset-0 z-50 hidden bg-[#0f1d33]/70 backdrop-blur-sm transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="order-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#f6f2ea] border-l border-[#0f1d33]/20 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-white border-b border-[#0f1d33]/15 flex items-center justify-between gap-3">
+      <div>
+        <h2 id="drawer-title" class="text-lg font-black text-[#0f1d33]">Order Bag</h2>
+        <p class="text-xs font-medium text-slate-600">Manage quantities, total &amp; UPI payment</p>
+      </div>
+      <button
+        type="button"
+        onclick="closeDrawer()"
+        class="w-9 h-9 rounded-full bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-bold flex items-center justify-center transition"
+        aria-label="Close Order Bag"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Selected Firearms</span>
+        <button
+          id="clear-cart-btn"
+          type="button"
+          onclick="clearCart()"
+          class="hidden text-xs font-extrabold text-rose-700 hover:text-rose-900 underline transition"
+        >
+          Clear Bag
+        </button>
+      </div>
+
+      <!-- Bag Items List -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Live Total -->
+      <div class="rounded-2xl bg-white border border-[#0f1d33]/15 p-4 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-xs font-semibold text-slate-600">Bag Total</p>
+          <p id="cart-total-price" class="text-xl font-black text-[#0f1d33]">₹0</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-600/15 text-amber-950 border border-amber-700/25">
+          INR (₹)
+        </span>
+      </div>
+
+      <!-- Proceed to Payment Trigger Inside Drawer -->
+      <div class="rounded-2xl bg-white border border-[#0f1d33]/15 p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-[#0f1d33]">UPI Payment &amp; QR Scanner</h3>
+            <p class="text-xs text-slate-600">Scan QR or click Proceed to Payment to highlight UPI apps</p>
+          </div>
+          <span id="drawer-payment-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-600/15 text-amber-900 border border-amber-700/25 shrink-0">
+            READY
+          </span>
+        </div>
+        <button
+          id="drawer-proceed-payment-btn"
+          type="button"
+          onclick="activatePaymentStep({ scrollToSection: false })"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#0f1d33] to-[#1e3557] hover:from-[#162947] hover:to-[#27446f] text-amber-200 font-black text-xs sm:text-sm shadow transition"
+        >
+          Proceed to Payment
+        </button>
+      </div>
+
+      <!-- Drawer Payment Panel (Always Shows QR Scanner & Direct UPI App Buttons; Highlights on Proceed to Payment) -->
+      <div id="drawer-revealed-payment-panel" class="rounded-2xl bg-white border border-[#0f1d33]/15 p-4 space-y-4 shadow-sm transition">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <label for="drawer-amount-input" class="font-extrabold text-amber-900">Payable Amount (₹)</label>
+            <button
+              type="button"
+              onclick="syncAmountWithBag()"
+              class="font-extrabold text-[#0f1d33] hover:underline"
+            >
+              Sync Bag (<span id="drawer-bag-total-sync">₹0</span>)
+            </button>
+          </div>
+          <input
+            id="drawer-amount-input"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Amount in INR"
+            oninput="handleCustomAmountInput(this.value)"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#f6f2ea] border border-[#0f1d33]/20 text-sm font-black text-[#0f1d33] placeholder-slate-400 focus:outline-none focus:border-amber-700"
+          />
+        </div>
+
+        <!-- Direct upi://pay App Buttons Inside Drawer -->
+        <div class="space-y-2">
+          <a
+            id="drawer-upi-all-btn"
+            href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+            onclick="handleDirectUpiLaunch(event, 'Any UPI App')"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-black text-xs sm:text-sm shadow transition flex items-center justify-center gap-2"
+          >
+            <span id="drawer-upi-all-label">Direct Pay via UPI App</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              id="drawer-upi-phonepe-btn"
+              href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+              onclick="handleDirectUpiLaunch(event, 'PhonePe')"
+              class="py-2 px-3 rounded-xl bg-[#f6f2ea] hover:bg-violet-50 border border-violet-700/30 text-xs font-extrabold text-violet-950 flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2 h-2 rounded-full bg-violet-700"></span>
+              <span>PhonePe</span>
+            </a>
+            <a
+              id="drawer-upi-gpay-btn"
+              href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+              onclick="handleDirectUpiLaunch(event, 'GPay')"
+              class="py-2 px-3 rounded-xl bg-[#f6f2ea] hover:bg-sky-50 border border-sky-700/30 text-xs font-extrabold text-sky-950 flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+              <span>GPay</span>
+            </a>
+            <a
+              id="drawer-upi-paytm-btn"
+              href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+              onclick="handleDirectUpiLaunch(event, 'Paytm')"
+              class="py-2 px-3 rounded-xl bg-[#f6f2ea] hover:bg-cyan-50 border border-cyan-700/30 text-xs font-extrabold text-cyan-950 flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
+              <span>Paytm</span>
+            </a>
+            <a
+              id="drawer-upi-navi-btn"
+              href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+              onclick="handleDirectUpiLaunch(event, 'Navi')"
+              class="py-2 px-3 rounded-xl bg-[#f6f2ea] hover:bg-emerald-50 border border-emerald-700/30 text-xs font-extrabold text-emerald-950 flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span>Navi</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- High-Contrast White Quiet-Zone Embedded Navi QR Card Inside Drawer -->
+        <div class="flex flex-col items-center bg-[#0f1d33] text-white rounded-2xl p-4">
+          <div class="w-full max-w-[248px] bg-white p-3.5 rounded-2xl shadow-lg border-2 border-white">
+            <button
+              type="button"
+              onclick="openQrLightbox()"
+              class="w-full block text-center group focus:outline-none"
+              aria-label="Zoom Navi UPI QR Code in Order Bag"
+            >
+              <div id="drawer-navi-qr-card" class="w-full bg-white text-slate-900 rounded-lg flex flex-col items-center select-none transition-transform duration-200 group-hover:scale-[1.01]">
+                <!-- Rendered dynamically by renderEmbeddedNaviQrCard() -->
+              </div>
+              <span class="mt-2 inline-block text-[11px] font-extrabold text-[#0f1d33] group-hover:text-amber-700 underline">
+                Tap QR to Zoom
+              </span>
+            </button>
+          </div>
+
+          <p class="text-xs font-black text-white mt-3">MANAUWAR REZA</p>
+          <p class="text-xs text-amber-300 font-bold mt-0.5">manauwa098765@nyes</p>
+          <p id="drawer-qr-amount-readout" class="text-[11px] text-emerald-300 font-extrabold mt-1">Payable Amount: ₹0</p>
+
+          <button
+            type="button"
+            onclick="copyUpiId()"
+            class="mt-3 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-amber-200 transition"
+          >
+            Copy UPI ID
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- QR Code Zoom Lightbox Modal -->
+  <div
+    id="qr-lightbox-modal"
+    onclick="if (event.target === this) closeQrLightbox();"
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-[#0f1d33]/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-lightbox-title"
+  >
+    <div class="gallery-card w-full max-w-sm rounded-3xl p-6 text-center relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeQrLightbox()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-bold flex items-center justify-center transition"
+        aria-label="Close QR lightbox"
+      >
+        ✕
+      </button>
+
+      <h3 id="qr-lightbox-title" class="text-lg font-black text-[#0f1d33]">Navi UPI QR Scanner</h3>
+      <p class="text-xs text-amber-900 font-extrabold mt-1">MANAUWAR REZA • manauwa098765@nyes</p>
+      <p id="qr-lightbox-amount-readout" class="text-xs text-emerald-800 font-extrabold mt-1">Payable Amount: ₹0</p>
+
+      <div class="bg-white p-4 rounded-2xl mt-4 shadow-lg border border-[#0f1d33]/15">
+        <div id="lightbox-navi-qr-card" class="w-full bg-white text-slate-900 rounded-lg flex flex-col items-center select-none">
+          <!-- Rendered dynamically by renderEmbeddedNaviQrCard() -->
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-center gap-2 flex-wrap">
+        <a
+          id="qr-lightbox-upi-btn"
+          href="upi://pay?pa=manauwa098765%40nyes&pn=MANAUWAR%20REZA&cu=INR"
+          onclick="handleDirectUpiLaunch(event, 'UPI App')"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 text-white font-extrabold text-xs shadow transition"
+        >
+          Open UPI App
+        </a>
+        <button
+          type="button"
+          onclick="copyUpiId()"
+          class="px-4 py-2 rounded-xl bg-[#0f1d33] hover:bg-[#1e3557] text-amber-200 font-extrabold text-xs transition"
+        >
+          Copy UPI ID
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-2xl bg-[#0f1d33] border border-amber-400/50 text-white text-xs sm:text-sm font-bold shadow-2xl items-center gap-2 max-w-[92vw]"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+    <span id="toast-message">Updated</span>
+  </div>
+
+  <script>
+    /**
+     * MANNU GUN STORE Storefront State, 8 Multi-Part Firearms & Embedded Navi UPI Checkout
+     */
+    const UPI_ID = 'manauwa098765@nyes';
+    const UPI_HOLDER = 'MANAUWAR REZA';
+
+    const CATEGORIES = [
+      { id: 'All', label: 'All' },
+      { id: 'Rifles', label: 'Rifles' },
+      { id: 'Pistols', label: 'Pistols' },
+      { id: 'Snipers', label: 'Snipers' },
+      { id: 'Shotguns', label: 'Shotguns' },
+      { id: 'SMGs', label: 'SMGs' },
+    ];
+
+    const ARMORY_ITEMS = [
+      {
+        id: 'm4a1-tactical-carbine',
+        name: 'M4A1 Tactical Carbine',
+        category: 'Rifles',
+        price: 14999,
+        rating: 4.9,
+        badge: 'Tactical Carbine',
+        shortDesc: 'M4A1 carbine studio render with quad-rail handguard, holographic optic, flash hider, curved magazine, and adjustable stock.',
+        specs: {
+          Model: 'M4A1 Tactical Carbine',
+          Handguard: 'Quad Picatinny Rail',
+          Optic: 'Holographic Sight',
+          Stock: 'Adjustable Tactical Stock',
+        },
+      },
+      {
+        id: 'desert-eagle-50-magnum',
+        name: 'Desert Eagle .50 Magnum',
+        category: 'Pistols',
+        price: 9499,
+        rating: 4.9,
+        badge: '.50 Magnum Pistol',
+        shortDesc: 'Heavy-frame Desert Eagle .50 magnum render with ventilated rib, precision slide serrations, and textured combat grip.',
+        specs: {
+          Model: 'Desert Eagle .50 Magnum',
+          Barrel: 'Ribbed Magnum Barrel',
+          Slide: 'Brushed Steel & Matte',
+          Grip: 'Ergonomic Combat Grip',
+        },
+      },
+      {
+        id: 'glock-19-gen5-tactical',
+        name: 'Glock 19 Gen5 Tactical',
+        category: 'Pistols',
+        price: 6999,
+        rating: 4.8,
+        badge: 'Gen5 Tactical Pistol',
+        shortDesc: 'Compact Glock 19 Gen5 render with front/rear slide serrations, luminous sights, and under-barrel tactical rail.',
+        specs: {
+          Model: 'Glock 19 Gen5 Tactical',
+          Sights: 'High-Contrast Sights',
+          Rail: 'Accessory Rail Frame',
+          Finish: 'Matte Armored Polymer',
+        },
+      },
+      {
+        id: 'ak-47-classic-wood-steel',
+        name: 'AK-47 Classic Wood & Steel',
+        category: 'Rifles',
+        price: 15499,
+        rating: 5.0,
+        badge: 'Wood & Steel Classic',
+        shortDesc: 'Classic AK-47 studio render with warm walnut stock and handguard, riveted steel receiver, slant brake, and curved magazine.',
+        specs: {
+          Model: 'AK-47 Classic Wood & Steel',
+          Wood: 'Walnut Stock & Handguard',
+          Receiver: 'Riveted Steel Body',
+          Magazine: 'Ribbed Curved Magazine',
+        },
+      },
+      {
+        id: 'm24-long-range-sniper',
+        name: 'M24 Long-Range Sniper',
+        category: 'Snipers',
+        price: 18999,
+        rating: 4.9,
+        badge: 'Precision Sniper Rifle',
+        shortDesc: 'Long-range M24 sniper rifle render featuring heavy barrel, high-magnification scope on rings, bolt handle, and contoured stock.',
+        specs: {
+          Model: 'M24 Long-Range Sniper',
+          Barrel: 'Heavy Contour Barrel',
+          Optic: 'Long-Range Scope + Rings',
+          Action: 'Bolt Handle Assembly',
+        },
+      },
+      {
+        id: 'benelli-m4-combat-shotgun',
+        name: 'Benelli M4 Combat Shotgun',
+        category: 'Shotguns',
+        price: 12499,
+        rating: 4.8,
+        badge: 'Combat Shotgun',
+        shortDesc: 'Benelli M4 combat shotgun render with extended magazine tube, ghost-ring sights, ribbed pump/forend, and pistol-grip stock.',
+        specs: {
+          Model: 'Benelli M4 Combat Shotgun',
+          Tube: 'Full Magazine Tube',
+          Sights: 'Ghost-Ring Sights',
+          Stock: 'Tactical Pistol Grip',
+        },
+      },
+      {
+        id: 'mp5k-submachine-carbine',
+        name: 'MP5K Submachine Carbine',
+        category: 'SMGs',
+        price: 11299,
+        rating: 4.8,
+        badge: 'Compact Submachine',
+        shortDesc: 'Compact MP5K submachine carbine render with hooded front sight, vertical foregrip, straight magazine, and side-folding stock.',
+        specs: {
+          Model: 'MP5K Submachine Carbine',
+          Foregrip: 'Vertical Foregrip',
+          Magazine: 'Straight Steel Mag',
+          Stock: 'Folding Buttstock',
+        },
+      },
+      {
+        id: 'colt-python-357-revolver',
+        name: 'Colt Python .357 Revolver',
+        category: 'Pistols',
+        price: 8299,
+        rating: 4.9,
+        badge: '.357 Six-Shot Revolver',
+        shortDesc: 'Six-shot Colt Python .357 revolver render featuring ventilated rib barrel, fluted cylinder, hammer spur, and walnut grip.',
+        specs: {
+          Model: 'Colt Python .357 Revolver',
+          Cylinder: 'Fluted 6-Shot Cylinder',
+          Barrel: 'Ventilated Rib + Underlug',
+          Grip: 'Checkered Walnut Grip',
+        },
+      },
+    ];
+
+    const state = {
+      selectedCategory: 'All',
+      searchQuery: '',
+      sortBy: 'featured',
+      cart: [],
+      paymentUnlocked: false,
+      customAmount: null,
+    };
+
+    /**
+     * Render Self-Contained Navi UPI QR Card (matching uploaded 1000010213.png design + live scannable UPI matrix)
+     */
+    function renderEmbeddedNaviQrCard(containerId, upiUri) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const matrixId = `${containerId}-matrix`;
+      container.innerHTML = `
+        <div class="w-full py-2 px-1 flex flex-col items-center bg-white text-slate-900">
+          <!-- Navi Top Brand Header -->
+          <div class="flex items-center justify-center gap-1.5 mb-1.5">
+            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 14H15V31H5V14Z" fill="#10B981"/>
+              <path d="M19 5H31V22H25V11H19V5Z" fill="#34D399"/>
+            </svg>
+            <span class="text-xl font-black tracking-tight text-[#3b0764]">navi</span>
+          </div>
+
+          <p class="text-[11px] font-bold text-slate-800 mb-1.5">Pay using any UPI app</p>
+
+          <!-- Supported App Strip: G Pay | PhonePe | Paytm | navi -->
+          <div class="flex items-center justify-center gap-2 text-[9px] font-extrabold mb-2.5 flex-wrap">
+            <span class="inline-flex items-center gap-0.5 text-slate-700">
+              <span class="font-black text-blue-600">G</span> Pay
+            </span>
+            <span class="inline-flex items-center gap-0.5 text-purple-900">
+              <span class="w-3 h-3 rounded-full bg-purple-700 text-white inline-flex items-center justify-center text-[7px] font-black">पे</span>
+              PhonePe
+            </span>
+            <span class="inline-flex items-center text-sky-600 font-black">
+              pay<span class="text-blue-900">tm</span>
+            </span>
+            <span class="inline-flex items-center gap-0.5 text-[#3b0764] font-black">
+              <span class="w-2 h-2 rounded-xs bg-emerald-500 inline-block"></span>
+              navi
+            </span>
+          </div>
+
+          <!-- High-Contrast Scannable QR Matrix with Center Navi Emblem -->
+          <div class="relative w-44 h-44 sm:w-48 sm:h-48 p-1.5 bg-white flex items-center justify-center">
+            <div id="${matrixId}" class="qr-matrix-box w-full h-full flex items-center justify-center"></div>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 15H15V30H6V15Z" fill="#10B981"/>
+                  <path d="M18 6H30V21H24V12H18V6Z" fill="#34D399"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payee Name & UPI ID Footer -->
+          <p class="text-xs font-black tracking-wide text-slate-950 mt-2.5 uppercase">${UPI_HOLDER}</p>
+          <p class="text-[10px] font-semibold text-slate-700 mt-0.5">UPI ID : ${UPI_ID}</p>
+        </div>
+      `;
+
+      const matrixEl = document.getElementById(matrixId);
+      if (matrixEl && typeof QRCode !== 'undefined') {
+        matrixEl.innerHTML = '';
+        try {
+          new QRCode(matrixEl, {
+            text: upiUri,
+            width: 220,
+            height: 220,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        } catch (err) {
+          matrixEl.innerHTML = `<div class="text-[10px] font-bold text-slate-800 p-2 text-center">UPI: ${UPI_ID}</div>`;
+        }
+      }
+    }
+
+    function renderAllEmbeddedQrCards(upiUri) {
+      renderEmbeddedNaviQrCard('section-navi-qr-card', upiUri);
+      renderEmbeddedNaviQrCard('drawer-navi-qr-card', upiUri);
+      renderEmbeddedNaviQrCard('lightbox-navi-qr-card', upiUri);
+    }
+
+    /**
+     * Multi-Part Studio Firearm Graphics
+     */
+    function renderRealisticFirearmArtwork(item, heightClass = 'h-36 sm:h-40') {
+      const uid = item.id.replace(/[^a-z0-9]/gi, '');
+      switch (item.id) {
+        case 'm4a1-tactical-carbine':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="m4g_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#94a3b8"/>
+                  <stop offset="45%" stop-color="#334155"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="124" rx="152" ry="6" fill="#000000" opacity="0.55"/>
+              <rect x="20" y="48" width="76" height="28" rx="4" fill="url(#m4g_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <path d="M18 46H26V80H18C16 80 15 78 15 75V51C15 48 16 46 18 46Z" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+              <line x1="44" y1="48" x2="44" y2="76" stroke="#090c12" stroke-width="2"/>
+              <line x1="70" y1="48" x2="70" y2="76" stroke="#090c12" stroke-width="2"/>
+              <rect x="96" y="54" width="26" height="12" fill="#64748b"/>
+              <path d="M122 48H204V72H166L156 106H134L142 72H122V48Z" fill="url(#m4g_${uid})" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="156" y="53" width="28" height="7" rx="1.5" fill="#090c12" stroke="#64748b" stroke-width="0.9"/>
+              <path d="M166 72H194C196 82 188 86 174 86H168" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+              <path d="M178 72L175 81" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="142" y="31" width="44" height="17" rx="3" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.2"/>
+              <rect x="148" y="34" width="22" height="10" rx="1.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+              <path d="M186 72H214L222 108C222 111 219 113 216 112L194 105L186 72Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="194" y1="78" x2="200" y2="104" stroke="#090c12" stroke-width="1.5"/>
+              <line x1="203" y1="78" x2="209" y2="107" stroke="#090c12" stroke-width="1.5"/>
+              <rect x="204" y="48" width="96" height="22" rx="2" fill="url(#m4g_${uid})" stroke="#e2e8f0" stroke-width="1.2"/>
+              <g fill="#090c12">
+                <rect x="212" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="223" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="234" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="245" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="256" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="267" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="278" y="51" width="6" height="4" rx="0.5"/>
+                <rect x="289" y="51" width="6" height="4" rx="0.5"/>
+              </g>
+              <rect x="300" y="55" width="44" height="7" fill="#94a3b8"/>
+              <path d="M306 55V39H314V55" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.1"/>
+              <rect x="344" y="53" width="16" height="11" rx="1.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.1"/>
+            </svg>
+          `;
+
+        case 'desert-eagle-50-magnum':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="deg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f1f5f9"/>
+                  <stop offset="45%" stop-color="#94a3b8"/>
+                  <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="124" rx="115" ry="6" fill="#000000" opacity="0.55"/>
+              <path d="M92 38H278L286 44V62H92V38Z" fill="url(#deg_${uid})" stroke="#f8fafc" stroke-width="1.2"/>
+              <rect x="108" y="34" width="156" height="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="0.9"/>
+              <rect x="268" y="31" width="6" height="7" fill="#fbbf24"/>
+              <g stroke="#0f172a" stroke-width="1.6">
+                <line x1="104" y1="42" x2="104" y2="58"/>
+                <line x1="110" y1="42" x2="110" y2="58"/>
+                <line x1="116" y1="42" x2="116" y2="58"/>
+                <line x1="246" y1="42" x2="246" y2="58"/>
+                <line x1="252" y1="42" x2="252" y2="58"/>
+                <line x1="258" y1="42" x2="258" y2="58"/>
+              </g>
+              <path d="M108 62H248V70H188C194 82 184 92 166 90L156 70H108V62Z" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+              <path d="M174 68L170 81" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M116 68H154L134 114H98L116 68Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.3"/>
+              <path d="M120 74H148L131 109H105L120 74Z" fill="#1e293b" stroke="#fbbf24" stroke-width="0.9"/>
+            </svg>
+          `;
+
+        case 'glock-19-gen5-tactical':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="g19g_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b"/>
+                  <stop offset="50%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#090c12"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="192" cy="124" rx="100" ry="6" fill="#000000" opacity="0.55"/>
+              <rect x="104" y="38" width="164" height="23" rx="4" fill="url(#g19g_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <rect x="110" y="33" width="7" height="5" rx="1" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.9"/>
+              <circle cx="113.5" cy="35.5" r="1.4" fill="#38bdf8"/>
+              <rect x="256" y="33" width="6" height="5" rx="1" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.9"/>
+              <circle cx="259" cy="35.5" r="1.4" fill="#38bdf8"/>
+              <g stroke="#94a3b8" stroke-width="1.4">
+                <line x1="116" y1="42" x2="116" y2="57"/>
+                <line x1="122" y1="42" x2="122" y2="57"/>
+                <line x1="128" y1="42" x2="128" y2="57"/>
+                <line x1="234" y1="42" x2="234" y2="57"/>
+                <line x1="240" y1="42" x2="240" y2="57"/>
+                <line x1="246" y1="42" x2="246" y2="57"/>
+              </g>
+              <path d="M112 61H262V70H244V67H236V70H228V67H220V70H184C190 82 180 90 162 88L154 70H112V61Z" fill="#111620" stroke="#94a3b8" stroke-width="1.2"/>
+              <path d="M170 67L167 79" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M118 69H156L142 114H104L118 69Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="114" y1="84" x2="148" y2="84" stroke="#475569" stroke-width="1.5"/>
+              <line x1="110" y1="98" x2="144" y2="98" stroke="#475569" stroke-width="1.5"/>
+            </svg>
+          `;
+
+        case 'ak-47-classic-wood-steel':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="akwg_${uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="50%" stop-color="#92400e"/>
+                  <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+                <linearGradient id="aksg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#94a3b8"/>
+                  <stop offset="50%" stop-color="#334155"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="125" rx="155" ry="6" fill="#000000" opacity="0.55"/>
+              <path d="M18 50L78 46L92 52V74L72 86L18 76V50Z" fill="url(#akwg_${uid})" stroke="#fbbf24" stroke-width="1.2"/>
+              <rect x="92" y="48" width="106" height="24" rx="2" fill="url(#aksg_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <circle cx="104" cy="54" r="1.6" fill="#f8fafc"/>
+              <circle cx="104" cy="66" r="1.6" fill="#f8fafc"/>
+              <circle cx="186" cy="54" r="1.6" fill="#f8fafc"/>
+              <circle cx="186" cy="66" r="1.6" fill="#f8fafc"/>
+              <path d="M144 72H172L162 104H138L144 72Z" fill="url(#akwg_${uid})" stroke="#fbbf24" stroke-width="1.1"/>
+              <path d="M176 72H208L228 112C229 115 225 117 222 116L196 104L176 72Z" fill="url(#aksg_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <path d="M186 76L205 108" stroke="#090c12" stroke-width="1.5"/>
+              <path d="M196 76L215 112" stroke="#090c12" stroke-width="1.5"/>
+              <rect x="198" y="47" width="82" height="10" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="1"/>
+              <rect x="198" y="57" width="82" height="13" rx="2" fill="url(#akwg_${uid})" stroke="#fbbf24" stroke-width="1.1"/>
+              <rect x="280" y="54" width="54" height="7" fill="#94a3b8"/>
+              <path d="M292 54V43H300V54" fill="#1e293b" stroke="#cbd5e1" stroke-width="1"/>
+              <path d="M334 52L354 55V63L334 61V52Z" fill="#0f172a" stroke="#fbbf24" stroke-width="1.1"/>
+            </svg>
+          `;
+
+        case 'm24-long-range-sniper':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="m24g_${uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#64748b"/>
+                  <stop offset="55%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#090c12"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="125" rx="160" ry="6" fill="#000000" opacity="0.55"/>
+              <path d="M16 54H88L108 62H196L212 68H296V74H208L188 76H142L126 106H102L116 76H88L68 86H16V54Z" fill="url(#m24g_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <rect x="28" y="48" width="52" height="8" rx="3" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+              <rect x="12" y="54" width="6" height="32" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1"/>
+              <rect x="196" y="61" width="166" height="7" rx="1.5" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.9"/>
+              <line x1="210" y1="64.5" x2="352" y2="64.5" stroke="#0f172a" stroke-width="1.2"/>
+              <path d="M152 63H166L170 76" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="112" y="34" width="104" height="14" rx="4" fill="#1e293b" stroke="#f8fafc" stroke-width="1.2"/>
+              <rect x="102" y="36" width="12" height="10" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+              <rect x="214" y="32" width="14" height="18" rx="2" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+              <rect x="132" y="48" width="8" height="14" fill="#475569" stroke="#cbd5e1" stroke-width="0.9"/>
+              <rect x="194" y="48" width="8" height="14" fill="#475569" stroke="#cbd5e1" stroke-width="0.9"/>
+            </svg>
+          `;
+
+        case 'benelli-m4-combat-shotgun':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="m4sg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b"/>
+                  <stop offset="50%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#090c12"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="125" rx="152" ry="6" fill="#000000" opacity="0.55"/>
+              <path d="M22 50H84L104 54H188V72H144L130 106H106L120 72H84L62 82H22V50Z" fill="url(#m4sg_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <circle cx="112" cy="48" r="4" stroke="#fbbf24" stroke-width="1.4" fill="#0f172a"/>
+              <rect x="334" y="46" width="5" height="8" fill="#fbbf24"/>
+              <rect x="188" y="52" width="162" height="7" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.8"/>
+              <rect x="188" y="61" width="154" height="7" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="0.9"/>
+              <rect x="202" y="58" width="76" height="12" rx="3" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>
+              <g stroke="#94a3b8" stroke-width="1.2">
+                <line x1="212" y1="60" x2="212" y2="68"/>
+                <line x1="222" y1="60" x2="222" y2="68"/>
+                <line x1="232" y1="60" x2="232" y2="68"/>
+                <line x1="242" y1="60" x2="242" y2="68"/>
+                <line x1="252" y1="60" x2="252" y2="68"/>
+                <line x1="262" y1="60" x2="262" y2="68"/>
+              </g>
+            </svg>
+          `;
+
+        case 'mp5k-submachine-carbine':
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="mp5g_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b"/>
+                  <stop offset="50%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#0b0f17"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="124" rx="125" ry="6" fill="#000000" opacity="0.55"/>
+              <path d="M56 48H96V56H74V72H56V48Z" fill="url(#mp5g_${uid})" stroke="#cbd5e1" stroke-width="1.2"/>
+              <rect x="96" y="44" width="146" height="24" rx="3" fill="url(#mp5g_${uid})" stroke="#f8fafc" stroke-width="1.2"/>
+              <path d="M222 44V35H234V44" stroke="#fbbf24" stroke-width="1.6" fill="#0f172a"/>
+              <path d="M138 68H164L154 102H132L138 68Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.2"/>
+              <path d="M174 68H198L204 114H182L174 68Z" fill="url(#mp5g_${uid})" stroke="#f8fafc" stroke-width="1.2"/>
+              <rect x="242" y="46" width="54" height="20" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>
+              <path d="M262 66H282L276 98H258L262 66Z" fill="#0f172a" stroke="#fbbf24" stroke-width="1"/>
+              <rect x="296" y="51" width="16" height="9" rx="1" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+            </svg>
+          `;
+
+        default:
+          return `
+            <svg class="w-full ${heightClass}" viewBox="0 0 380 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+              <defs>
+                <linearGradient id="pysg_${uid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc"/>
+                  <stop offset="45%" stop-color="#94a3b8"/>
+                  <stop offset="100%" stop-color="#334155"/>
+                </linearGradient>
+                <linearGradient id="pywg_${uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="195" cy="124" rx="110" ry="6" fill="#000000" opacity="0.55"/>
+              <path d="M126 42L112 32L118 28L134 40" fill="url(#pysg_${uid})" stroke="#f8fafc" stroke-width="1"/>
+              <rect x="176" y="38" width="128" height="5" fill="#1e293b" stroke="#f8fafc" stroke-width="0.9"/>
+              <rect x="176" y="43" width="128" height="11" fill="url(#pysg_${uid})" stroke="#f8fafc" stroke-width="1.1"/>
+              <rect x="176" y="54" width="128" height="7" rx="1" fill="url(#pysg_${uid})" stroke="#cbd5e1" stroke-width="1"/>
+              <rect x="138" y="40" width="38" height="28" rx="5" fill="url(#pysg_${uid})" stroke="#f8fafc" stroke-width="1.2"/>
+              <line x1="147" y1="42" x2="147" y2="66" stroke="#334155" stroke-width="1.5"/>
+              <line x1="157" y1="42" x2="157" y2="66" stroke="#334155" stroke-width="1.5"/>
+              <line x1="167" y1="42" x2="167" y2="66" stroke="#334155" stroke-width="1.5"/>
+              <path d="M144 68C144 82 164 82 166 68" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
+              <path d="M156 68L153 77" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M114 64H142L124 114H94L114 64Z" fill="url(#pywg_${uid})" stroke="#fbbf24" stroke-width="1.2"/>
+            </svg>
+          `;
+      }
+    }
+
+    /**
+     * Category Filter Tabs
+     */
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.selectedCategory === cat.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectCategory('${cat.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+              isActive
+                ? 'bg-gradient-to-r from-[#0f1d33] to-[#1e3557] text-amber-200 shadow-sm'
+                : 'bg-white hover:bg-amber-50 text-[#0f1d33] border border-[#0f1d33]/15'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(categoryId) {
+      state.selectedCategory = categoryId;
+      renderCategoryTabs();
+      handleFilterChange();
+    }
+
+    function syncSearchInput(value) {
+      const hInput = document.getElementById('header-search-input');
+      const mInput = document.getElementById('mobile-search-input');
+      if (hInput && hInput.value !== value) hInput.value = value;
+      if (mInput && mInput.value !== value) mInput.value = value;
+      state.searchQuery = (value || '').trim().toLowerCase();
+
+      const hasText = state.searchQuery.length > 0;
+      document.getElementById('header-clear-search-btn')?.classList.toggle('hidden', !hasText);
+      document.getElementById('mobile-clear-search-btn')?.classList.toggle('hidden', !hasText);
+      handleFilterChange();
+    }
+
+    function clearSearch() {
+      syncSearchInput('');
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'All';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      const hInput = document.getElementById('header-search-input');
+      const mInput = document.getElementById('mobile-search-input');
+      if (hInput) hInput.value = '';
+      if (mInput) mInput.value = '';
+      document.getElementById('header-clear-search-btn')?.classList.add('hidden');
+      document.getElementById('mobile-clear-search-btn')?.classList.add('hidden');
+      document.getElementById('sort-select').value = 'featured';
+      renderCategoryTabs();
+      handleFilterChange();
+    }
+
+    /**
+     * Render 8 Firearm Cards
+     */
+    function handleFilterChange() {
+      const sortEl = document.getElementById('sort-select');
+      state.sortBy = sortEl ? sortEl.value : 'featured';
+
+      let list = ARMORY_ITEMS.filter((item) => {
+        const matchesCat = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+        const matchesSearch =
+          !state.searchQuery ||
+          item.name.toLowerCase().includes(state.searchQuery) ||
+          item.category.toLowerCase().includes(state.searchQuery) ||
+          item.badge.toLowerCase().includes(state.searchQuery) ||
+          item.shortDesc.toLowerCase().includes(state.searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        list = [...list].sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'rating-desc') {
+        list = [...list].sort((a, b) => b.rating - a.rating);
+      }
+
+      const grid = document.getElementById('catalog-grid');
+      const empty = document.getElementById('empty-state');
+      const counter = document.getElementById('results-counter');
+
+      counter.textContent = `Showing ${list.length} ${list.length === 1 ? 'firearm' : 'firearms'} in ${state.selectedCategory}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map((item) => `
+        <article class="armory-item-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#0f1d33]/8 text-[#0f1d33] border border-[#0f1d33]/15">
+                ${item.category}
+              </span>
+              <span class="text-xs font-extrabold text-amber-800">★ ${item.rating.toFixed(1)}</span>
+            </div>
+
+            <div class="studio-display-frame rounded-2xl p-3 mb-4 border border-[#0f1d33]/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-300/30">
+                  ${item.badge}
+                </span>
+                <span class="text-[10px] font-semibold text-slate-300">STUDIO</span>
+              </div>
+              ${renderRealisticFirearmArtwork(item, 'h-32 sm:h-36')}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-black text-[#0f1d33] leading-snug">${item.name}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">${item.shortDesc}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-[#0f1d33]/10 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500">Price</p>
+              <p class="text-lg font-black text-amber-900">₹${item.price.toLocaleString('en-IN')}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="openItemModal('${item.id}')"
+                class="px-2.5 py-2 rounded-xl bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-xs font-extrabold text-[#0f1d33] transition"
+              >
+                Details
+              </button>
+              <button
+                type="button"
+                onclick="addToCart('${item.id}')"
+                class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#0f1d33] to-[#1e3557] hover:from-[#162947] hover:to-[#27446f] text-amber-200 text-xs font-extrabold transition active:scale-95"
+              >
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Firearm Detail Modal with Add to Bag & Pay Now
+     */
+    function openItemModal(itemId) {
+      const item = ARMORY_ITEMS.find((entry) => entry.id === itemId);
+      if (!item) return;
+
+      const modal = document.getElementById('item-modal');
+      const content = document.getElementById('modal-content');
+
+      const specHtml = Object.entries(item.specs).map(([key, val]) => `
+        <div class="rounded-xl bg-[#f6f2ea] border border-[#0f1d33]/15 p-3">
+          <p class="text-[11px] font-bold text-slate-500">${key}</p>
+          <p class="text-xs sm:text-sm font-extrabold text-[#0f1d33] mt-0.5">${val}</p>
+        </div>
+      `).join('');
+
+      content.innerHTML = `
+        <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">
+          <span>${item.category}</span>
+          <span>•</span>
+          <span>${item.badge}</span>
+        </div>
+        <h3 id="modal-title" class="text-2xl font-black text-[#0f1d33]">${item.name}</h3>
+        <p class="text-sm text-slate-700 mt-2 leading-relaxed">${item.shortDesc}</p>
+
+        <div class="studio-display-frame rounded-2xl p-4 sm:p-5 my-4 border border-[#0f1d33]/20">
+          ${renderRealisticFirearmArtwork(item, 'h-44 sm:h-52')}
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-5">
+          ${specHtml}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#0f1d33]/12">
+          <div>
+            <p class="text-xs font-semibold text-slate-500">Collector Price</p>
+            <p class="text-2xl font-black text-amber-900">₹${item.price.toLocaleString('en-IN')}</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onclick="addToCart('${item.id}'); closeItemModal();"
+              class="px-4 py-3 rounded-xl bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-extrabold text-xs sm:text-sm transition"
+            >
+              Add to Bag
+            </button>
+            <button
+              type="button"
+              onclick="addToCart('${item.id}'); closeItemModal(); activatePaymentStep({ scrollToSection: true });"
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-black text-xs sm:text-sm shadow transition"
+            >
+              Pay Now
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('item-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Order Bag State & Item Controls
+     */
+    function addToCart(itemId) {
+      const item = ARMORY_ITEMS.find((entry) => entry.id === itemId);
+      if (!item) return;
+
+      const existing = state.cart.find((entry) => entry.item.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ item, qty: 1 });
+      }
+      state.customAmount = null;
+      updateCartUI();
+      showToast(`Added ${item.name} to Order Bag`);
+    }
+
+    function updateQty(itemId, delta) {
+      const idx = state.cart.findIndex((entry) => entry.item.id === itemId);
+      if (idx === -1) return;
+
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      state.customAmount = null;
+      updateCartUI();
+    }
+
+    function removeFromCart(itemId) {
+      state.cart = state.cart.filter((entry) => entry.item.id !== itemId);
+      state.customAmount = null;
+      updateCartUI();
+      showToast('Removed item from Order Bag');
+    }
+
+    function clearCart() {
+      state.cart = [];
+      state.customAmount = null;
+      updateCartUI();
+      showToast('Order Bag cleared');
+    }
+
+    function getCartCount() {
+      return state.cart.reduce((sum, entry) => sum + entry.qty, 0);
+    }
+
+    function getCartTotal() {
+      return state.cart.reduce((sum, entry) => sum + entry.item.price * entry.qty, 0);
+    }
+
+    function getPayableAmount() {
+      if (typeof state.customAmount === 'number' && Number.isFinite(state.customAmount) && state.customAmount > 0) {
+        return Math.round(state.customAmount);
+      }
+      return getCartTotal();
+    }
+
+    function syncAmountWithBag() {
+      state.customAmount = null;
+      updatePaymentUI();
+      showToast('Amount synced with Order Bag total');
+    }
+
+    function handleCustomAmountInput(rawVal) {
+      const parsed = parseFloat(rawVal);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        state.customAmount = null;
+      } else {
+        state.customAmount = parsed;
+      }
+      updatePaymentUI();
+    }
+
+    function updateCartUI() {
+      const count = getCartCount();
+      const bagTotal = getCartTotal();
+
+      document.getElementById('cart-count-badge').textContent = count;
+      const heroCount = document.getElementById('hero-bag-count');
+      if (heroCount) heroCount.textContent = count;
+      const promptCount = document.getElementById('section-prompt-bag-count');
+      if (promptCount) promptCount.textContent = count;
+
+      document.getElementById('cart-total-price').textContent = `₹${bagTotal.toLocaleString('en-IN')}`;
+      const secSync = document.getElementById('section-bag-total-sync');
+      if (secSync) secSync.textContent = `₹${bagTotal.toLocaleString('en-IN')}`;
+      const drwSync = document.getElementById('drawer-bag-total-sync');
+      if (drwSync) drwSync.textContent = `₹${bagTotal.toLocaleString('en-IN')}`;
+
+      const container = document.getElementById('cart-items-container');
+      const clearBtn = document.getElementById('clear-cart-btn');
+
+      if (state.cart.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-dashed border-[#0f1d33]/25 p-5 text-center">
+            <p class="text-sm font-extrabold text-[#0f1d33]">Your Order Bag is empty</p>
+            <p class="text-xs text-slate-600 mt-1">Add firearms from the catalog or click Proceed to Payment to enter a custom amount.</p>
+          </div>
+        `;
+      } else {
+        clearBtn.classList.remove('hidden');
+        container.innerHTML = state.cart.map(({ item, qty }) => `
+          <div class="rounded-2xl bg-white border border-[#0f1d33]/15 p-3.5 flex items-center justify-between gap-3 shadow-sm">
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold text-[#0f1d33] truncate">${item.name}</p>
+              <p class="text-xs font-bold text-amber-900">₹${(item.price * qty).toLocaleString('en-IN')} <span class="text-slate-500 font-medium">(₹${item.price.toLocaleString('en-IN')} ea)</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="updateQty('${item.id}', -1)"
+                class="w-7 h-7 rounded-lg bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-black text-xs flex items-center justify-center"
+                aria-label="Decrease quantity"
+              >
+                -
+              </button>
+              <span class="w-6 text-center text-xs font-black text-[#0f1d33]">${qty}</span>
+              <button
+                type="button"
+                onclick="updateQty('${item.id}', 1)"
+                class="w-7 h-7 rounded-lg bg-[#f6f2ea] hover:bg-[#ece5d8] border border-[#0f1d33]/20 text-[#0f1d33] font-black text-xs flex items-center justify-center"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                onclick="removeFromCart('${item.id}')"
+                class="ml-1 px-2 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-extrabold text-[11px] flex items-center justify-center transition"
+                aria-label="Remove ${item.name}"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      updatePaymentUI();
+    }
+
+    /**
+     * Payment Activation & Highlighting on Proceed to Payment / Pay Now
+     */
+    function activatePaymentStep(options = {}) {
+      state.paymentUnlocked = true;
+      updatePaymentUI();
+      showToast('Payment highlighted: Scan QR or pay directly via PhonePe, GPay, Paytm, or Navi');
+
+      if (options.scrollToSection) {
+        const sec = document.getElementById('payment-section');
+        if (sec) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function updatePaymentUI() {
+      const unlocked = Boolean(state.paymentUnlocked);
+
+      document.getElementById('section-payment-card')?.classList.toggle('payment-highlighted', unlocked);
+      document.getElementById('section-upi-apps-box')?.classList.toggle('payment-highlighted', unlocked);
+
+      const statusPill = document.getElementById('section-payment-status-pill');
+      if (statusPill) {
+        statusPill.textContent = unlocked ? 'PAYMENT ACTIVE & HIGHLIGHTED' : 'READY — CLICK PROCEED TO PAYMENT';
+        statusPill.className = unlocked
+          ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600/20 text-emerald-950 border border-emerald-700/35'
+          : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-600/15 text-amber-950 border border-amber-700/25';
+      }
+
+      const drawerPanel = document.getElementById('drawer-revealed-payment-panel');
+      if (drawerPanel) {
+        drawerPanel.classList.remove('hidden');
+        drawerPanel.classList.toggle('payment-highlighted', unlocked);
+      }
+
+      const drawerBadge = document.getElementById('drawer-payment-badge');
+      if (drawerBadge) {
+        drawerBadge.textContent = unlocked ? 'HIGHLIGHTED' : 'READY';
+        drawerBadge.className = unlocked
+          ? 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600/20 text-emerald-950 border border-emerald-700/35 shrink-0'
+          : 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-600/15 text-amber-900 border border-amber-700/25 shrink-0';
+      }
+
+      const amount = getPayableAmount();
+      const amountStr = amount > 0 ? String(amount) : '';
+
+      const secInput = document.getElementById('section-amount-input');
+      if (secInput && document.activeElement !== secInput && secInput.value !== amountStr) {
+        secInput.value = amountStr;
+      }
+
+      const drwInput = document.getElementById('drawer-amount-input');
+      if (drwInput && document.activeElement !== drwInput && drwInput.value !== amountStr) {
+        drwInput.value = amountStr;
+      }
+
+      const readoutText = amount > 0
+        ? `Payable Amount: ₹${amount.toLocaleString('en-IN')}`
+        : 'Payable Amount: ₹0';
+
+      const secReadout = document.getElementById('section-qr-amount-readout');
+      if (secReadout) secReadout.textContent = readoutText;
+
+      const drwReadout = document.getElementById('drawer-qr-amount-readout');
+      if (drwReadout) drwReadout.textContent = readoutText;
+
+      const lbReadout = document.getElementById('qr-lightbox-amount-readout');
+      if (lbReadout) lbReadout.textContent = readoutText;
+
+      const upiUri = buildUpiPayUrl(amount);
+      renderAllEmbeddedQrCards(upiUri);
+      syncUpiLinks(amount);
+    }
+
+    function buildUpiPayUrl(amount) {
+      const params = new URLSearchParams();
+      params.set('pa', UPI_ID);
+      params.set('pn', UPI_HOLDER);
+      params.set('cu', 'INR');
+      if (typeof amount === 'number' && Number.isFinite(amount) && amount > 0) {
+        params.set('am', Number(amount).toFixed(2));
+      }
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function syncUpiLinks(amount) {
+      const uri = buildUpiPayUrl(amount);
+      const ids = [
+        'section-upi-all-btn',
+        'section-upi-phonepe-btn',
+        'section-upi-gpay-btn',
+        'section-upi-paytm-btn',
+        'section-upi-navi-btn',
+        'drawer-upi-all-btn',
+        'drawer-upi-phonepe-btn',
+        'drawer-upi-gpay-btn',
+        'drawer-upi-paytm-btn',
+        'drawer-upi-navi-btn',
+        'qr-lightbox-upi-btn',
+      ];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', uri);
+      });
+
+      const ctaText = amount > 0
+        ? `Direct Pay ₹${amount.toLocaleString('en-IN')} via UPI App`
+        : 'Direct Pay via UPI App';
+
+      const secLabel = document.getElementById('section-upi-all-label');
+      if (secLabel) secLabel.textContent = ctaText;
+
+      const drwLabel = document.getElementById('drawer-upi-all-label');
+      if (drwLabel) drwLabel.textContent = ctaText;
+    }
+
+    function handleDirectUpiLaunch(event, appLabel) {
+      const amount = getPayableAmount();
+      const uri = buildUpiPayUrl(amount);
+      if (event && event.currentTarget) {
+        event.currentTarget.setAttribute('href', uri);
+      }
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isMobile) {
+        showToast(
+          amount > 0
+            ? `Launching ${appLabel} for ₹${amount.toLocaleString('en-IN')} (${UPI_ID})...`
+            : `Launching ${appLabel} for ${UPI_HOLDER} (${UPI_ID})...`
+        );
+      } else {
+        showToast(`UPI intent ready (${UPI_ID}). Scan the QR code or copy UPI ID on desktop.`);
+      }
+    }
+
+    function openQrLightbox() {
+      const amount = getPayableAmount();
+      const upiUri = buildUpiPayUrl(amount);
+      renderEmbeddedNaviQrCard('lightbox-navi-qr-card', upiUri);
+      syncUpiLinks(amount);
+      const lbReadout = document.getElementById('qr-lightbox-amount-readout');
+      if (lbReadout) {
+        lbReadout.textContent = amount > 0
+          ? `Payable Amount: ₹${amount.toLocaleString('en-IN')}`
+          : 'Payable Amount: ₹0';
+      }
+      const modal = document.getElementById('qr-lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrLightbox() {
+      const modal = document.getElementById('qr-lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyUpiId() {
+      const temp = document.createElement('input');
+      temp.value = UPI_ID;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied UPI ID: ${UPI_ID}`);
+      } catch (err) {
+        showToast(UPI_ID);
+      }
+      document.body.removeChild(temp);
+    }
+
+    /**
+     * Order Bag Slide-Over Drawer
+     */
+    let drawerCloseTimer = null;
+
+    function openDrawer() {
+      if (drawerCloseTimer) {
+        clearTimeout(drawerCloseTimer);
+        drawerCloseTimer = null;
+      }
+      updateCartUI();
+      const backdrop = document.getElementById('order-drawer-backdrop');
+      const drawer = document.getElementById('order-drawer');
+      if (!backdrop || !drawer) return;
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      const backdrop = document.getElementById('order-drawer-backdrop');
+      const drawer = document.getElementById('order-drawer');
+      if (!backdrop || !drawer) return;
+      drawer.classList.add('translate-x-full');
+      if (drawerCloseTimer) {
+        clearTimeout(drawerCloseTimer);
+      }
+      drawerCloseTimer = setTimeout(() => {
+        backdrop.classList.add('hidden');
+        drawerCloseTimer = null;
+      }, 280);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-message');
+      textEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQrLightbox();
+        closeItemModal();
+        closeDrawer();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const heroContainer = document.getElementById('hero-featured-render');
+      if (heroContainer && ARMORY_ITEMS[0]) {
+        heroContainer.innerHTML = renderRealisticFirearmArtwork(ARMORY_ITEMS[0], 'h-44 sm:h-52');
+      }
+      renderCategoryTabs();
+      handleFilterChange();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
